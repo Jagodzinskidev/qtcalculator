@@ -751,7 +751,7 @@
     <property name="geometry">
      <rect>
       <x>470</x>
-      <y>30</y>
+      <y>10</y>
       <width>61</width>
       <height>16</height>
      </rect>
@@ -766,14 +766,14 @@
      <enum>QFrame::Box</enum>
     </property>
     <property name="text">
-     <string>Memory</string>
+     <string>History</string>
     </property>
    </widget>
    <widget class="QFrame" name="frame_2">
     <property name="geometry">
      <rect>
       <x>470</x>
-      <y>50</y>
+      <y>30</y>
       <width>161</width>
       <height>491</height>
      </rect>
@@ -784,7 +784,7 @@
     <property name="frameShadow">
      <enum>QFrame::Raised</enum>
     </property>
-    <widget class="QLabel" name="Memory1">
+    <widget class="QLabel" name="History1">
      <property name="geometry">
       <rect>
        <x>10</x>
@@ -801,10 +801,10 @@
       </font>
      </property>
      <property name="text">
-      <string>TextLabel</string>
+      <string/>
      </property>
     </widget>
-    <widget class="QLabel" name="Memory2">
+    <widget class="QLabel" name="History2">
      <property name="geometry">
       <rect>
        <x>10</x>
@@ -821,7 +821,7 @@
       </font>
      </property>
      <property name="text">
-      <string>TextLabel</string>
+      <string/>
      </property>
     </widget>
    </widget>
@@ -829,7 +829,7 @@
     <property name="geometry">
      <rect>
       <x>10</x>
-      <y>52</y>
+      <y>30</y>
       <width>441</width>
       <height>91</height>
      </rect>
@@ -852,6 +852,39 @@
     <property name="value" stdset="0">
      <double>0.000000000000000</double>
     </property>
+   </widget>
+   <widget class="QWidget" name="horizontalLayoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>120</y>
+      <width>254</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <item>
+      <widget class="QPushButton" name="MemoryClear">
+       <property name="text">
+        <string>MC</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="MemoryRead">
+       <property name="text">
+        <string>MR</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="MemorySave">
+       <property name="text">
+        <string>MS</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
    </widget>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>

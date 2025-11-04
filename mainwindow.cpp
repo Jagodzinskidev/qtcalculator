@@ -34,6 +34,9 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->Comma, &QPushButton::clicked, this, &MainWindow::commaClicked);
     connect(ui->Remove, &QPushButton::clicked, this, &MainWindow::removeClicked);
     connect(ui->Negate, &QPushButton::clicked, this, &MainWindow::negateClicked);
+    connect(ui->MemoryClear, &QPushButton::clicked, this, &MainWindow::clearMemory);
+    connect(ui->MemoryRead, &QPushButton::clicked, this, &MainWindow::readMemory);
+    connect(ui->MemorySave, &QPushButton::clicked, this, &MainWindow::saveMemory);
 }
 
 MainWindow::~MainWindow()
@@ -94,22 +97,22 @@ void MainWindow::operationClicked()
     char op = opText[0].toLatin1();
     double val = numberOnScreen.toDouble();
 
-    if (op == 'S') { //sinus
+    if (op == 'S') { //sin
         val = sin(val * M_PI / 180);
         numberOnScreen = QString::number(val, 'f', 4);
-        ui->Screen->display(val);
-        ui->Memory2->setText(ui->Memory1->text());
-        ui->Memory1->setText(numberOnScreen);
+        ui->Screen->display(numberOnScreen);
+        ui->History2->setText(ui->History1->text());
+        ui->History1->setText(numberOnScreen);
         operation = 0;
         return;
     }
-    if (op == 'C') { //cosinus
+    if (op == 'C') { //cos
         val = cos(val * M_PI / 180);
         numberOnScreen = QString::number(val, 'f', 4);
-        ui->Screen->display(val);
+        ui->Screen->display(numberOnScreen);
 
-        ui->Memory2->setText(ui->Memory1->text());
-        ui->Memory1->setText(numberOnScreen);
+        ui->History2->setText(ui->History1->text());
+        ui->History1->setText(numberOnScreen);
 
         operation = 0;
         return;
@@ -117,9 +120,9 @@ void MainWindow::operationClicked()
     if (op == '^') { // ^2
         val = pow(val, 2);
         numberOnScreen = QString::number(val, 'f', 4);
-        ui->Screen->display(val);
-        ui->Memory2->setText(ui->Memory1->text());
-        ui->Memory1->setText(numberOnScreen);
+        ui->Screen->display(numberOnScreen);
+        ui->History2->setText(ui->History1->text());
+        ui->History1->setText(numberOnScreen);
         operation = 0;
         return;
     }
@@ -127,9 +130,9 @@ void MainWindow::operationClicked()
         if (val < 0) val = 0;
         else val = sqrt(val);
         numberOnScreen = QString::number(val, 'f', 4);
-        ui->Screen->display(val);
-        ui->Memory2->setText(ui->Memory1->text());
-        ui->Memory1->setText(numberOnScreen);
+        ui->Screen->display(numberOnScreen);
+        ui->History2->setText(ui->History1->text());
+        ui->History1->setText(numberOnScreen);
         operation = 0;
         return;
     }
@@ -162,11 +165,29 @@ void MainWindow::equalClicked()
         result = currentInput;
         break;
     }
-    ui->Memory2->setText(ui->Memory1->text());
-    ui->Memory1->setText(QString::number(result, 'f', 4));
-    numberOnScreen = QString::number(result, 'f', 4);
+    ui->History2->setText(ui->History1->text());
+    ui->History1->setText(QString::number(result));
+    numberOnScreen = QString::number(result);
     Number1 = result;
     currentInput = 0;
     operation = 0;
     ui->Screen->display(result);
+}
+
+void MainWindow::saveMemory()
+{
+    Memory = numberOnScreen.toDouble();
+}
+
+
+void MainWindow::readMemory()
+{
+    numberOnScreen = QString::number(Memory);
+    currentInput = Memory;
+    ui->Screen->display(numberOnScreen);
+}
+
+void MainWindow::clearMemory()
+{
+    Memory = 0;
 }

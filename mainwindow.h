@@ -23,14 +23,18 @@ private slots:
     void commaClicked();
     void removeClicked();
     void negateClicked();
+    void saveMemory();
+    void readMemory();
+    void clearMemory();
 
 private:
     Ui::MainWindow *ui;
 
-    QString numberOnScreen;   // current input as string
-    double Number1 = 0;       // first operand
-    double currentInput = 0;  // second operand
-    char operation = 0;       // operation symbol
+    QString numberOnScreen;
+    double Number1 = 0;
+    double currentInput = 0;
+    double Memory = 0;
+    char operation = 0;
 };
 
 #endif // MAINWINDOW_H
